@@ -88,7 +88,6 @@ from plantdb.commons.fsdb.exceptions import NotAnFSDBError
 from plantdb.commons.fsdb.validation import _is_fsdb
 from plantdb.commons.io import read_json
 from plantdb.commons.io import write_json
-from plantdb.commons.utils import locate_task_filesets
 from romitask.log import get_logger
 from romitask.utils import ask_confirmation
 
@@ -1324,10 +1323,20 @@ class Clean(RomiTask):
                         task_name, task_dependencies
                     )
 
-                # Fileset IDs need to be matched to task names as they have specific suffixes
-                task_fs_map = locate_task_filesets(scan, tasks_to_preserve)
-                # Add task-related fileset IDs to the preserve list
-                filesets_to_preserve.update(list(task_fs_map.values()))
+                # Fileset IDs carry task-specific suffixes and a task may have
+                # several filesets (repeated runs). Keep only the most recently
+                # created fileset of each preserved task.
+                for task_name in tasks_to_preserve:
+                    matching = [
+                        fs_id
+                        for fs_id in scan.list_filesets()
+                        if fs_id.startswith(task_name)
+                    ]
+                    if matching:
+                        filesets_to_preserve.add(max(
+                            matching,
+                            key=lambda fs_id: (scan.path() / fs_id).stat().st_mtime,
+                        ))
 
                 logger.info(
                     "Preserving tasks %r and their ancestors: %s",
