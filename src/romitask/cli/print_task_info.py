@@ -33,6 +33,7 @@ import os
 
 import numpy as np
 import tomlkit
+from pathlib import Path
 
 from romitask.modules import TASKS
 
@@ -275,7 +276,8 @@ def list_configured_tasks(toml_conf):
 def main():
     args = parsing().parse_args()
 
-    config = tomlkit.load(os.path.join(args.db_path, "pipeline.toml"))
+    with open(Path(args.db_path) / "pipeline.toml") as f:
+        config = tomlkit.load(f)
     # conf_tasks = list_configured_tasks(config)
     print(f"# -- Summary of task {args.task}:")
     print("# - Used TOML configuration:")
