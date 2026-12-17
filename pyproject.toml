@@ -55,9 +55,10 @@ issues = "https://github.com/romi/romitask/issues"
 
 [project.optional-dependencies]
 doc = [
-    "mkdocs>=1.6",
-    "mkdocs-material>=9.7",
-    "mkdocstrings[python]>=1.0.7",
-    "pymdown-extensions>=12",
-    "markdown-exec[ansi]",
+    "mkdocs==1.6.1",
+    "mkdocs-material==9.7.7",
+    "mkdocstrings[python]==1.0.7",
+    "mkdocstrings-python==2.0.9",
+    "pymdown-extensions==12.2",
+    "markdown-exec[ansi]==1.12.4",
 ]
