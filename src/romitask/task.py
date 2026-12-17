@@ -407,6 +407,11 @@ class RomiTask(luigi.Task):
     upstream_task = luigi.TaskParameter()
     scan_id = luigi.Parameter(default="")
 
+    def __init__(self, *args, **kwargs):
+        if not kwargs.get("scan_id"):  # unset → use the globally configured scan
+            kwargs["scan_id"] = ScanConfiguration().scan.id
+        super().__init__(*args, **kwargs)
+
     def requires(self):
         """Specify dependencies to other Task object.
 
