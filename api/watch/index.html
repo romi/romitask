@@ -1085,7 +1085,7 @@ watch = FSDBWatch(db, ProcessingTask, config)</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -1108,6 +1108,7 @@ watch = FSDBWatch(db, ProcessingTask, config)</p>
     <div class="doc doc-contents ">
             <p class="doc doc-class-bases">
               Bases: <code><span title="watchdog.events.FileSystemEventHandler">FileSystemEventHandler</span></code></p>
+
 
 
         <p>File system event handler for monitoring and processing database changes.</p>
@@ -1209,7 +1210,6 @@ database tasks while handling database busy states through retries.</p>
   <p>DBRunner : The task execution engine used by this handler
 FileSystemEventHandler : Base class for file system event handlers</p>
 </details>
-        <p>Initialize the event handler with a database, tasks, and configuration.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1281,7 +1281,7 @@ FileSystemEventHandler : Base class for file system event handlers</p>
 
 
 
-                  <details class="quote">
+                  <details class="mkdocstrings-source">
                     <summary>Source code in <code>romitask/watch.py</code></summary>
                     <div class="codehilite"><table class="codehilitetable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">211</span>
 <span class="normal">212</span>
@@ -1315,7 +1315,7 @@ FileSystemEventHandler : Base class for file system event handlers</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -1452,7 +1452,7 @@ with a 1-second delay between attempts.</p>
 </code></pre></div>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>romitask/watch.py</code></summary>
               <div class="codehilite"><table class="codehilitetable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">226</span>
 <span class="normal">227</span>
@@ -1576,6 +1576,7 @@ with a 1-second delay between attempts.</p>
     <div class="doc doc-contents ">
 
 
+
         <p>File system database watcher that monitors changes and triggers tasks.</p>
 <p>A watcher class that monitors a FSDB (File System Database) for changes and
 executes specified tasks when changes are detected. Uses the watchdog library
@@ -1695,7 +1696,6 @@ watch subdirectories (recursive=False).</p>
   <p>FSDBEventHandler : Handles the actual filesystem events
 watchdog.observers.Observer : The underlying observer class</p>
 </details>
-        <p>Class constructor.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1767,7 +1767,7 @@ watchdog.observers.Observer : The underlying observer class</p>
 
 
 
-                  <details class="quote">
+                  <details class="mkdocstrings-source">
                     <summary>Source code in <code>romitask/watch.py</code></summary>
                     <div class="codehilite"><table class="codehilitetable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">110</span>
 <span class="normal">111</span>
@@ -1803,7 +1803,7 @@ watchdog.observers.Observer : The underlying observer class</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -1834,7 +1834,7 @@ watchdog.observers.Observer : The underlying observer class</p>
   <p>This method should be called after <code>stop()</code> to ensure proper shutdown.</p>
 </details>
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>romitask/watch.py</code></summary>
               <div class="codehilite"><table class="codehilitetable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">149</span>
 <span class="normal">150</span>
@@ -1881,7 +1881,7 @@ watchdog.observers.Observer : The underlying observer class</p>
   <p>This method is non-blocking. The observer runs in a separate thread.</p>
 </details>
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>romitask/watch.py</code></summary>
               <div class="codehilite"><table class="codehilitetable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">126</span>
 <span class="normal">127</span>
@@ -1929,7 +1929,7 @@ watchdog.observers.Observer : The underlying observer class</p>
 Use <code>join()</code> to ensure complete termination.</p>
 </details>
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>romitask/watch.py</code></summary>
               <div class="codehilite"><table class="codehilitetable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">137</span>
 <span class="normal">138</span>
