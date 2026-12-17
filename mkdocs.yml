@@ -75,10 +75,10 @@ plugins:
       default_handler: python
       handlers:
         python:
-          import:
-            - https://docs.python.org/3/objects.inv
-            - https://numpy.org/doc/stable/objects.inv
-            - https://luigi.readthedocs.io/en/stable/objects.inv
+          inventories:
+            - url: https://docs.python.org/3/objects.inv
+            - url: https://numpy.org/doc/stable/objects.inv
+            - url: https://luigi.readthedocs.io/en/stable/objects.inv
           options:
             docstring_style: numpy
             docstring_section_style: table
