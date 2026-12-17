@@ -38,6 +38,8 @@ requirements:
     - {{ dep }}  # Add all other dependencies
     {% endfor %}
     # `romitask` imports `plantdb` at module load; available on the romi-eu channel.
+    # plantdb.commons 0.17+ requires python <3.13, so cap run python to match.
+    - python  {{ project.get('requires-python') }},<3.13
     - plantdb.commons
 
 test:
