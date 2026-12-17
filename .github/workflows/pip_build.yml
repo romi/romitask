@@ -18,13 +18,13 @@ jobs:
     steps:
       # Step 1: Check out the repository code
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Step 2: Set up Python environment
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       # Step 3: Install Python packages needed for building and publishing
       - name: Install build dependencies
@@ -38,7 +38,7 @@ jobs:
 
       # Step 5: Save the built package artifacts for the next job
       - name: Store the distribution packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: python-package-distributions
           path: dist/
@@ -56,7 +56,7 @@ jobs:
     steps:
       # Step 1: Retrieve the package artifacts from the previous job
       - name: Download all the dists
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: python-package-distributions
           path: dist/
