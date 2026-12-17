@@ -37,6 +37,8 @@ requirements:
     {% for dep in deps %}
     - {{ dep }}  # Add all other dependencies
     {% endfor %}
+    # `romitask` imports `plantdb` at module load; available on the romi-eu channel.
+    - plantdb.commons
 
 test:
   imports:
