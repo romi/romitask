@@ -366,6 +366,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="About">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -817,6 +834,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="About">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -861,6 +895,14 @@
 To run a "meaningful" task you need to install other ROMI libraries like <code>plantdb</code> and <code>plant-3d-vision</code>
 or <code>plant-imager</code>.</p>
 <p>Note that both <code>plant-3d-vision</code> &amp; <code>plant-imager</code> ROMI libraries have <code>romitask</code> &amp; <code>plantdb</code> as git submodules.</p>
+<h3 id="authentication-behaviour">Authentication behaviour<a class="headerlink" href="#authentication-behaviour" title="Permanent link">Link</a></h3>
+<p>For development, tasks connect to the database in <strong>no‑authentication mode by default</strong>
+(<code>ROMI_DB_NOAUTH=1</code>), so you do not need to provide credentials.
+To require authentication, set <code>ROMI_DB_NOAUTH=0</code> (e.g. in the <strong>production</strong> Docker image):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB_NOAUTH</span><span class="o">=</span><span class="m">0</span><span class="w">   </span><span class="c1"># require authentication</span>
+</code></pre></div>
+<p>When authentication is required, pass the credentials via the <code>ROMI_DB_USER</code> /
+<code>ROMI_DB_PASSWORD</code> environment variables (or the <code>--db-user</code> / <code>--db-password</code> CLI options).</p>
 <h2 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">Link</a></h2>
 <p>To install the <code>romitask</code> conda package in an existing environment, first activate it, then proceed as follows:
 <div class="highlight"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>romitask<span class="w"> </span>-c<span class="w"> </span>romi-eu
