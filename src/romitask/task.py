@@ -79,6 +79,7 @@ from shutil import rmtree
 from typing import Iterable
 
 import luigi
+from luigi.parameter import MissingParameterException
 from tqdm import tqdm
 
 import plantdb.commons.fsdb.core
@@ -409,7 +410,10 @@ class RomiTask(luigi.Task):
 
     def __init__(self, *args, **kwargs):
         if not kwargs.get("scan_id"):  # unset → use the globally configured scan
-            kwargs["scan_id"] = ScanConfiguration().scan.id
+            try:
+                kwargs["scan_id"] = ScanConfiguration().scan.id
+            except MissingParameterException:
+                pass  # no globally configured scan → keep the default ""
         super().__init__(*args, **kwargs)
 
     def requires(self):
@@ -465,7 +469,13 @@ class RomiTask(luigi.Task):
         if str(self.scan_id) == "":
             fs_target = FilesetTarget(ScanConfiguration().scan, fileset_id)
         else:
-            fs_target = FilesetTarget(db.get_scan(self.scan_id), fileset_id)
+            # Resolve the DB from the globally-configured scan (its scan's own DB),
+            # falling back to the module-level pipeline `db` set by the runner.
+            try:
+                _db = ScanConfiguration().scan.db
+            except MissingParameterException:
+                _db = db
+            fs_target = FilesetTarget(_db.get_scan(self.scan_id), fileset_id)
 
         try:
             fs = fs_target.create()  # create the fileset
