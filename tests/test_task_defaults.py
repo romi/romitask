@@ -301,16 +301,28 @@ class TestUpdateConfigWithDefaults(unittest.TestCase):
         self.assertEqual(result["TaskB"]["enabled"], True)  # overridden
 
     def test_task_not_in_mapping(self):
-        """Test that tasks not in module mapping are skipped."""
-        # Define config with a task not in mapping
-        config = {"TaskA": {"param": 1}, "UnknownTask": {"value": 2}}
-        module_mapping = {}  # Empty mapping
+        """Test that tasks in the mapping are merged, tasks not in it are retained unchanged."""
+        # Write a module with TaskA
+        source_a = dedent("""
+        import luigi
+        class TaskA(luigi.Task):
+            param1 = luigi.IntParameter(10)
+            param2 = luigi.Parameter("default")
+        """)
+        self.module_a_file.write_text(source_a)
+
+        # TaskA is registered, UnknownTask is not
+        config = {"TaskA": {"param1": 20}, "UnknownTask": {"value": 2}}
+        module_mapping = {"TaskA": self.module_a_file}
 
         # Update config with defaults
         result = task_defaults.update_config_with_defaults(config, module_mapping)
 
-        # Result should be empty (no tasks in mapping)
-        self.assertEqual(result, {})
+        # Known task: merged with defaults
+        self.assertEqual(result["TaskA"]["param1"], 20)      # user value kept
+        self.assertEqual(result["TaskA"]["param2"], "default")  # default added
+        # Unknown task: preserved unchanged
+        self.assertEqual(result["UnknownTask"], {"value": 2})
 
 
 class TestUpdateTomlWithDefaults(unittest.TestCase):
