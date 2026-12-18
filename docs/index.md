@@ -20,6 +20,19 @@ or `plant-imager`.
 
 Note that both `plant-3d-vision` & `plant-imager` ROMI libraries have `romitask` & `plantdb` as git submodules.
 
+### Authentication behaviour
+
+For development, tasks connect to the database in **no‑authentication mode by default**
+(`ROMI_DB_NOAUTH=1`), so you do not need to provide credentials.
+To require authentication, set `ROMI_DB_NOAUTH=0` (e.g. in the **production** Docker image):
+
+```shell
+export ROMI_DB_NOAUTH=0   # require authentication
+```
+
+When authentication is required, pass the credentials via the `ROMI_DB_USER` /
+`ROMI_DB_PASSWORD` environment variables (or the `--db-user` / `--db-password` CLI options).
+
 
 ## Getting started
 
