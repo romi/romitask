@@ -409,12 +409,19 @@ class RomiTask(luigi.Task):
     scan_id = luigi.Parameter(default="")
 
     def __init__(self, *args, **kwargs):
-        if not kwargs.get("scan_id"):  # unset → use the globally configured scan
+        super().__init__(*args, **kwargs)
+        # Only default the scan_id once luigi has merged config-file & CLI values
+        # (beforehand an unset `scan_id` would clobber a config value such as
+        # `[ModelFilesetExists] scan_id = "models"` with the active scan id).
+        if not self.scan_id:  # unset → use the globally configured scan
             try:
-                kwargs["scan_id"] = ScanConfiguration().scan.id
+                self.scan_id = ScanConfiguration().scan.id
+                # Keep luigi's parameter dict in sync so `to_str_params()` /
+                # `output()` see the resolved value (post-super assignment alone
+                # only sets the attribute, not `param_kwargs`).
+                self.param_kwargs["scan_id"] = self.scan_id
             except MissingParameterException:
                 pass  # no globally configured scan → keep the default ""
-        super().__init__(*args, **kwargs)
 
     def requires(self):
         """Specify dependencies to other Task object.
